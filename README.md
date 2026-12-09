@@ -19,6 +19,17 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/tower-stack/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/tower-stack/releases/latest/download/linux.zip)
 
+## Features
+
+- Tap/click/Space/Enter to drop blocks, with overlap trimming and falling debris.
+- Perfect drops snap into place, rebuild width, and show a **PERFECT ×N** streak.
+- Speed ramps up as the tower grows and camera follows upward.
+- Dusk-to-night procedural backdrop with stars, moon, glow, and color transitions.
+- Squash animations, sparkle bursts, screen shake/flash, and WebAudio sound effects.
+- Polished HUD plus ready/game-over overlays.
+- Best score persisted in localStorage.
+- Pointer and keyboard controls with portrait 540×720 scaling.
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
