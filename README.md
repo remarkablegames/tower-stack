@@ -7,7 +7,7 @@
 [![release](https://img.shields.io/github/v/release/remarkablegames/tower-stack)](https://github.com/remarkablegames/tower-stack/releases)
 [![build](https://github.com/remarkablegames/tower-stack/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/tower-stack/actions/workflows/build.yml)
 
-🧱 Tap to drop each block and build the tallest tower you can. Time your moves, keep your balance, and beat your best score!
+🧱 Drop blocks, stack your tower, and beat your best score. Time each move carefully as perfect drops keep your tower wide, while every miss makes the next one trickier.
 
 Play in your browser:
 
@@ -21,14 +21,13 @@ Or download for desktop:
 
 ## Features
 
-- Tap/click/Space/Enter to drop blocks, with overlap trimming and falling debris.
-- Perfect drops snap into place, rebuild width, and show a **PERFECT ×N** streak.
-- Speed ramps up as the tower grows and camera follows upward.
-- Dusk-to-night procedural backdrop with stars, moon, glow, and color transitions.
-- Squash animations, sparkle bursts, screen shake/flash, and WebAudio sound effects.
-- Polished HUD plus ready/game-over overlays.
-- Best score persisted in localStorage.
-- Pointer and keyboard controls with portrait 540×720 scaling.
+- Drop blocks with a tap, click, Space, or Enter.
+- Land perfect drops to keep your tower wide and build a **PERFECT ×N** streak.
+- Watch the pace pick up as your tower grows, with the camera following you upward.
+- Stack against a changing dusk-to-night sky, complete with stars and a moon.
+- Enjoy squash animations, sparkles, screen effects, and sound effects.
+- Track your best score, saved between sessions.
+- Play with pointer or keyboard controls, scaled for portrait screens.
 
 ## Prerequisites
 
