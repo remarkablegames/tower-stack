@@ -1,23 +1,23 @@
 <p align="center">
-  <img src="public/logo192.png" alt="Phaser Template">
+  <img src="public/logo192.png" alt="Tower Stack">
 </p>
 
 # Tower Stack
 
-[![release](https://img.shields.io/github/v/release/remarkablegames/phaser-template)](https://github.com/remarkablegames/phaser-template/releases)
-[![build](https://github.com/remarkablegames/phaser-template/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/phaser-template/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/remarkablegames/tower-stack)](https://github.com/remarkablegames/tower-stack/releases)
+[![build](https://github.com/remarkablegames/tower-stack/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/tower-stack/actions/workflows/build.yml)
 
-<kbd>phaser-template</kbd> is a template for making [Phaser](https://phaser.io/) games. The template is inspired by the tutorial "[Making your first Phaser 3 game](https://phaser.io/tutorials/making-your-first-phaser-3-game)".
+<kbd>tower-stack</kbd> is a template for making [Phaser](https://phaser.io/) games. The template is inspired by the tutorial "[Making your first Phaser 3 game](https://phaser.io/tutorials/making-your-first-phaser-3-game)".
 
 Play in your browser:
 
-- [remarkablegames](https://remarkablegames.org/phaser-template/)
+- [remarkablegames](https://remarkablegames.org/tower-stack/)
 
 Or download for desktop:
 
-- [Windows](https://github.com/remarkablegames/phaser-template/releases/latest/download/windows.zip)
-- [macOS](https://github.com/remarkablegames/phaser-template/releases/latest/download/macos.zip)
-- [Linux](https://github.com/remarkablegames/phaser-template/releases/latest/download/linux.zip)
+- [Windows](https://github.com/remarkablegames/tower-stack/releases/latest/download/windows.zip)
+- [macOS](https://github.com/remarkablegames/tower-stack/releases/latest/download/macos.zip)
+- [Linux](https://github.com/remarkablegames/tower-stack/releases/latest/download/linux.zip)
 
 ## Prerequisites
 
@@ -32,24 +32,14 @@ brew install nvm
 Clone the repository:
 
 ```sh
-git clone https://github.com/remarkablegames/phaser-template.git
-cd phaser-template
+git clone https://github.com/remarkablegames/tower-stack.git
+cd tower-stack
 ```
 
 Install the dependencies:
 
 ```sh
 npm install
-```
-
-Rename the game:
-
-```sh
-git grep -l phaser-template | xargs sed -i '' -e 's/phaser-template/my-game/g'
-```
-
-```sh
-git grep -l 'Phaser Template' | xargs sed -i '' -e 's/Phaser Template/My Game/g'
 ```
 
 Update the files:

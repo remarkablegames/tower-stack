@@ -1,7 +1,7 @@
 {
-  "name": "Phaser Template",
-  "short_name": "Phaser Template",
-  "description": "Phaser Template",
+  "name": "Tower Stack",
+  "short_name": "Tower Stack",
+  "description": "Tower Stack",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#000000",
