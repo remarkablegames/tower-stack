@@ -4,9 +4,9 @@
   "description": "🧱 Tap to drop each block and build the tallest tower you can.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
-  "orientation": "landscape",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "favicon.svg",

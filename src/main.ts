@@ -1,32 +1,17 @@
 import Phaser from 'phaser';
 
-import * as scenes from './scenes';
+import { GAME } from './constants';
+import { Boot, Game } from './scenes';
 
-/**
- * https://rexrainbow.github.io/phaser3-rex-notes/docs/site/game/
- */
 new Phaser.Game({
-  width: 800, // 1024
-  height: 600, // 768
+  width: GAME.WIDTH,
+  height: GAME.HEIGHT,
   title: 'Tower Stack',
   url: import.meta.env.VITE_APP_HOMEPAGE,
   version: import.meta.env.VITE_APP_VERSION,
-  scene: [
-    scenes.Boot,
-    ...Object.values(scenes).filter((scene) => scene !== scenes.Boot),
-  ],
-  physics: {
-    default: 'arcade',
-    arcade: {
-      gravity: {
-        x: 0,
-        y: 300,
-      },
-      debug: import.meta.env.DEV,
-    },
-  },
+  scene: [Boot, Game],
   disableContextMenu: import.meta.env.PROD,
-  backgroundColor: '#fff',
+  backgroundColor: '#070b18',
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,

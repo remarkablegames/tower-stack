@@ -1,2 +1,2 @@
-export * from './Player';
-export * from './Star';
+export * from './Block';
+export * from './Tower';

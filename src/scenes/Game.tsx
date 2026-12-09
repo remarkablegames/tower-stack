@@ -1,99 +1,482 @@
 import Phaser from 'phaser';
 import { render } from 'phaser-jsx';
 
-import { Score, type SetScore } from '../components';
-import { KEY } from '../constants';
-import { Player, Star } from '../gameobjects';
+import { Ui, type UiApi } from '../components';
+import { BLOCK, CAMERA, COLORS, GAME, KEY, SPEED } from '../constants';
+import { Block, type Placement, Tower } from '../gameobjects';
+import {
+  darkenColor,
+  interpolateColor,
+  loadBestScore,
+  saveBestScore,
+  Sfx,
+} from '../utils';
+
+type GameState = 'ready' | 'playing' | 'over';
 
 export class Game extends Phaser.Scene {
-  private player!: Player;
-  private setScore!: SetScore;
+  private state: GameState = 'ready';
+  private readonly sfx = new Sfx();
+
+  private ui!: UiApi;
+  private gameLayer!: Phaser.GameObjects.Container;
+  private sky!: Phaser.GameObjects.Graphics;
+  private stars!: Phaser.GameObjects.Container;
+  private tower!: Tower;
+  private movingBlock: Block | null = null;
+
+  private moveDirection = 1;
+  private moveSpeed: number = SPEED.BASE;
+  private score = 0;
+  private best = 0;
+  private perfectStreak = 0;
+  private dropping = false;
+  private inputLockedUntil = 0;
+  private perfectTimer: Phaser.Time.TimerEvent | null = null;
 
   constructor() {
     super(KEY.SCENE.GAME);
   }
 
   create() {
-    // A simple background for our game.
-    this.add.image(0, 0, KEY.TEXTURE.SKY).setOrigin(0);
+    this.best = loadBestScore();
 
-    // The platforms group contains the ground and the 2 ledges we can jump on.
-    // It's created after the background so the order of layers (z-depth) is
-    // maintained (otherwise, the platforms will be hidden by the background).
-    const platforms = this.physics.add.staticGroup({
-      defaultKey: KEY.TEXTURE.GROUND,
-    });
+    this.createBackdrop();
+    this.gameLayer = this.add.container(0, 0);
+    this.resetBoard();
+    this.updateSky(0);
+    this.bindInput();
 
-    // Create the ground (scale it to fit the width of the game).
-    // The original sprite is 400x32 in size.
-    (
-      platforms.get(
-        0,
-        Number(this.game.config.height) - 64,
-      ) as Phaser.Physics.Arcade.Sprite
-    )
-      .setOrigin(0)
-      .setScale(2)
-      .refreshBody();
-
-    // Now let's create three ledges.
-    [
-      [600, 400],
-      [50, 250],
-      [750, 220],
-    ].forEach(([x, y]) => {
-      platforms.get(x, y) as Phaser.Physics.Arcade.Sprite;
-    });
-
-    // Create stars group.
-    const stars = this.physics.add.group({
-      classType: Star,
-    });
-
-    // Here we'll create 12 of them evenly spaced apart.
-    for (let i = 0; i < 12; i++) {
-      const star = stars.get(i * 70, 0) as Star;
-
-      // Give the star some bounce.
-      star.body.setBounceY(Phaser.Math.FloatBetween(0.4, 0.8));
-    }
-
-    // Collide the star with the platform or else the star will fall through.
-    this.physics.add.collider(stars, platforms);
-
-    // Create player.
-    this.player = new Player(this, 32, Number(this.game.config.height) - 150);
-
-    // Collide the player with the platform or else the player will fall through.
-    this.physics.add.collider(this.player, platforms);
-
-    // Check for overlap between the player and the star.
-    this.physics.add.overlap(
-      this.player,
-      stars,
-      (_player, star) => {
-        // Make the star inactive and invisible.
-        (star as Phaser.Physics.Arcade.Sprite).disableBody(true, true);
-
-        // Add to the score.
-        this.setScore((previousScore) => previousScore + 10);
-      },
-      undefined,
-      this,
-    );
-
-    // Display score.
     render(
-      <Score
-        onReady={(setScore) => {
-          this.setScore = setScore;
+      <Ui
+        onReady={(api) => {
+          this.ui = api;
         }}
       />,
       this,
     );
+
+    this.ui.showReady(this.best);
   }
 
-  update() {
-    this.player.update();
+  update(_time: number, delta: number) {
+    if (this.state !== 'playing' || !this.movingBlock || this.dropping) {
+      return;
+    }
+
+    const block = this.movingBlock;
+    const elapsed = Math.min(delta, 50) / 1000;
+    block.x += this.moveDirection * this.moveSpeed * elapsed;
+
+    const half = block.blockWidth / 2;
+    const minX = half + 6;
+    const maxX = GAME.WIDTH - half - 6;
+
+    if (block.x <= minX) {
+      block.x = minX;
+      this.moveDirection = 1;
+    } else if (block.x >= maxX) {
+      block.x = maxX;
+      this.moveDirection = -1;
+    }
+  }
+
+  private createBackdrop() {
+    this.sky = this.add.graphics().setScrollFactor(0);
+
+    this.stars = this.add.container(0, 0);
+
+    for (let index = 0; index < 48; index += 1) {
+      const star = this.add.circle(
+        Phaser.Math.Between(12, GAME.WIDTH - 12),
+        Phaser.Math.Between(18, GAME.HEIGHT - 240),
+        Phaser.Math.FloatBetween(0.8, 2.2),
+        0xffffff,
+        Phaser.Math.FloatBetween(0.35, 0.95),
+      );
+      this.stars.add(star);
+    }
+
+    this.stars.setScrollFactor(0, 0, true);
+    this.stars.setAlpha(0);
+  }
+
+  private updateSky(floor: number) {
+    const progress = Math.min(1, floor / 34);
+    const top = interpolateColor(
+      COLORS.SKY.TOP_START,
+      COLORS.SKY.TOP_END,
+      progress,
+    );
+    const bottom = interpolateColor(
+      COLORS.SKY.BOTTOM_START,
+      COLORS.SKY.BOTTOM_END,
+      progress,
+    );
+
+    this.sky.clear();
+    this.sky.fillGradientStyle(top, top, bottom, bottom, 1, 1, 1, 1);
+    this.sky.fillRect(0, 0, GAME.WIDTH, GAME.HEIGHT);
+
+    this.sky.fillStyle(0xffc7a8, 0.15 * (1 - progress));
+    this.sky.fillCircle(GAME.WIDTH / 2, GAME.HEIGHT - 60, 260);
+
+    this.sky.fillStyle(COLORS.MOON, 0.9);
+    this.sky.fillCircle(GAME.WIDTH - 92, 118, 31);
+    this.sky.fillStyle(COLORS.MOON, 0.1);
+    this.sky.fillCircle(GAME.WIDTH - 92, 118, 65);
+
+    this.stars.setAlpha(0.12 + progress * 0.88);
+  }
+
+  private resetBoard() {
+    this.tweens.killTweensOf(this.gameLayer.list);
+    this.tweens.killTweensOf(this.cameras.main);
+    this.gameLayer.removeAll(true);
+
+    this.cameras.main.resetFX();
+    this.cameras.main.scrollY = 0;
+
+    this.time.removeAllEvents();
+    this.perfectTimer = null;
+    this.movingBlock = null;
+    this.dropping = false;
+    this.perfectStreak = 0;
+
+    const ground = this.add.rectangle(
+      GAME.WIDTH / 2,
+      BLOCK.START_TOP + BLOCK.HEIGHT + 24,
+      GAME.WIDTH + 80,
+      48,
+      COLORS.GROUND,
+    );
+    this.gameLayer.add(ground);
+
+    const groundLine = this.add.rectangle(
+      GAME.WIDTH / 2,
+      BLOCK.START_TOP + BLOCK.HEIGHT + 1,
+      GAME.WIDTH,
+      2,
+      0xffffff,
+      0.12,
+    );
+    this.gameLayer.add(groundLine);
+
+    this.tower = new Tower(this, this.gameLayer);
+  }
+
+  private bindInput() {
+    this.input.on('pointerdown', this.handlePress);
+    this.input.keyboard?.on('keydown-SPACE', this.handleKeyPress);
+    this.input.keyboard?.on('keydown-ENTER', this.handleKeyPress);
+    this.input.keyboard?.addCapture([
+      Phaser.Input.Keyboard.KeyCodes.SPACE,
+      Phaser.Input.Keyboard.KeyCodes.ENTER,
+    ]);
+  }
+
+  private handleKeyPress = (event: KeyboardEvent) => {
+    if (event.repeat) {
+      return;
+    }
+
+    this.handlePress();
+  };
+
+  private handlePress = () => {
+    if (this.time.now < this.inputLockedUntil) {
+      return;
+    }
+
+    switch (this.state) {
+      case 'ready':
+      case 'over':
+        this.startGame();
+        break;
+
+      case 'playing':
+        this.dropBlock();
+        break;
+    }
+  };
+
+  private startGame() {
+    this.sfx.play('start');
+    this.state = 'playing';
+    this.score = 0;
+
+    this.resetBoard();
+    this.updateSky(0);
+
+    this.ui.showPlaying();
+    this.ui.setBest(this.best);
+
+    this.inputLockedUntil = this.time.now + 180;
+    this.spawnMovingBlock();
+  }
+
+  private spawnMovingBlock() {
+    if (this.state !== 'playing') {
+      return;
+    }
+
+    const width = this.tower.nextWidth;
+    const fromLeft = this.tower.floors % 2 === 0;
+    const color =
+      COLORS.BLOCKS[this.tower.floors % COLORS.BLOCKS.length] ?? COLORS.BASE;
+    const half = width / 2;
+
+    const block = new Block(
+      this,
+      fromLeft ? half + 6 : GAME.WIDTH - half - 6,
+      this.tower.topSurfaceY - BLOCK.HEIGHT / 2 - BLOCK.HOVER_GAP,
+      width,
+      color,
+    );
+
+    this.gameLayer.add(block);
+    this.movingBlock = block;
+    this.moveDirection = fromLeft ? 1 : -1;
+    this.moveSpeed = Math.min(
+      SPEED.MAX,
+      SPEED.BASE + this.tower.floors * SPEED.INCREASE,
+    );
+    this.dropping = false;
+
+    block.setAlpha(0);
+    this.tweens.add({
+      targets: block,
+      alpha: 1,
+      duration: 140,
+      ease: 'Quad.easeOut',
+    });
+  }
+
+  private dropBlock() {
+    if (!this.movingBlock || this.dropping) {
+      return;
+    }
+
+    this.dropping = true;
+    const block = this.movingBlock;
+    this.sfx.play('drop');
+
+    this.tweens.add({
+      targets: block,
+      y: this.tower.topSurfaceY - BLOCK.HEIGHT / 2,
+      duration: 105,
+      ease: 'Quad.easeIn',
+      onComplete: () => {
+        this.resolveLanding(block);
+      },
+    });
+  }
+
+  private resolveLanding(block: Block) {
+    if (this.state !== 'playing') {
+      return;
+    }
+
+    const placement = this.tower.place(block);
+
+    if (placement.kind === 'miss') {
+      this.gameOver(block);
+      return;
+    }
+
+    this.score += 1;
+    this.movingBlock = null;
+
+    this.squashBlock(block);
+    this.spawnTrims(placement, block.color);
+
+    if (placement.kind === 'perfect') {
+      this.perfectStreak += 1;
+      this.sfx.play('perfect');
+      this.spawnSeamFlash(placement, block.blockWidth);
+      this.spawnBurst(placement.seamX, placement.seamY, block.color);
+      this.ui.showPerfect(this.perfectStreak);
+
+      this.perfectTimer?.remove(false);
+      this.perfectTimer = this.time.delayedCall(700, () => {
+        this.ui.hidePerfect();
+        this.perfectTimer = null;
+      });
+    } else {
+      this.perfectStreak = 0;
+      this.ui.hidePerfect();
+      this.sfx.play('land');
+
+      const trimmedWidth = placement.trims.reduce(
+        (total, trim) => total + trim.width,
+        0,
+      );
+      if (trimmedWidth > 14) {
+        this.cameras.main.shake(90, 0.0035);
+      }
+    }
+
+    if (this.score > this.best) {
+      this.best = this.score;
+      saveBestScore(this.best);
+      this.ui.setBest(this.best);
+    }
+
+    this.ui.setScore(this.score);
+    this.updateSky(this.score);
+    this.updateCamera();
+
+    this.time.delayedCall(210, () => {
+      if (this.state === 'playing') {
+        this.spawnMovingBlock();
+      }
+    });
+  }
+
+  private updateCamera() {
+    const targetScroll = Math.min(0, this.tower.topSurfaceY - CAMERA.FOCUS_Y);
+
+    this.tweens.add({
+      targets: this.cameras.main,
+      scrollY: targetScroll,
+      duration: CAMERA.FOLLOW_MS,
+      ease: 'Sine.easeOut',
+    });
+  }
+
+  private squashBlock(block: Block) {
+    this.tweens.add({
+      targets: block,
+      scaleX: 1.035,
+      scaleY: 0.86,
+      duration: 60,
+      yoyo: true,
+      ease: 'Quad.easeOut',
+    });
+  }
+
+  private spawnTrims(placement: Placement, color: number) {
+    for (const trim of placement.trims) {
+      if (trim.width < 0.8) {
+        continue;
+      }
+
+      const piece = this.add.rectangle(
+        trim.x,
+        placement.landingY,
+        trim.width,
+        BLOCK.HEIGHT,
+        darkenColor(color, 0.12),
+        0.96,
+      );
+      piece.setRounded(Math.min(BLOCK.RADIUS, trim.width / 2));
+      piece.setStrokeStyle(1, darkenColor(color, 0.45), 0.5);
+      this.gameLayer.add(piece);
+
+      const direction = trim.x < placement.seamX ? -1 : 1;
+      this.tweens.add({
+        targets: piece,
+        x: trim.x + direction * Phaser.Math.Between(40, 120),
+        y: placement.landingY + Phaser.Math.Between(180, 300),
+        angle: direction * Phaser.Math.Between(50, 150),
+        alpha: 0,
+        duration: Phaser.Math.Between(450, 650),
+        ease: 'Quad.easeIn',
+        onComplete: () => {
+          piece.destroy();
+        },
+      });
+    }
+  }
+
+  private spawnSeamFlash(placement: Placement, width: number) {
+    const flash = this.add.rectangle(
+      placement.seamX,
+      placement.seamY,
+      Math.max(width - 8, 4),
+      3,
+      0xffffff,
+      0.9,
+    );
+    flash.setRounded(1.5);
+    this.gameLayer.add(flash);
+
+    this.tweens.add({
+      targets: flash,
+      alpha: 0,
+      scaleX: 1.3,
+      duration: 280,
+      ease: 'Quad.easeOut',
+      onComplete: () => {
+        flash.destroy();
+      },
+    });
+  }
+
+  private spawnBurst(x: number, y: number, color: number) {
+    for (let index = 0; index < 12; index += 1) {
+      const spark = this.add.circle(
+        x,
+        y,
+        Phaser.Math.FloatBetween(1.5, 3.5),
+        index % 3 === 0 ? 0xffffff : color,
+        1,
+      );
+      this.gameLayer.add(spark);
+
+      const angle = Phaser.Math.FloatBetween(0, Math.PI * 2);
+      const distance = Phaser.Math.Between(28, 92);
+
+      this.tweens.add({
+        targets: spark,
+        x: x + Math.cos(angle) * distance,
+        y: y + Math.sin(angle) * distance - 12,
+        angle: Phaser.Math.Between(-180, 180),
+        alpha: 0,
+        scaleX: 0.2,
+        scaleY: 0.2,
+        duration: Phaser.Math.Between(320, 620),
+        ease: 'Cubic.easeOut',
+        onComplete: () => {
+          spark.destroy();
+        },
+      });
+    }
+  }
+
+  private gameOver(block: Block) {
+    this.state = 'over';
+    this.movingBlock = null;
+    this.perfectTimer?.remove(false);
+    this.perfectTimer = null;
+
+    this.ui.hidePerfect();
+    this.sfx.play('gameover');
+
+    this.cameras.main.shake(180, 0.006);
+    this.cameras.main.flash(120, 255, 96, 96, false);
+
+    this.inputLockedUntil = this.time.now + 800;
+
+    this.tweens.add({
+      targets: block,
+      x: block.x + this.moveDirection * 220,
+      y: block.y + 300,
+      angle: this.moveDirection * 75,
+      alpha: 0,
+      duration: 700,
+      ease: 'Cubic.easeIn',
+      onComplete: () => {
+        block.destroy();
+      },
+    });
+
+    this.time.delayedCall(520, () => {
+      if (this.state !== 'over') {
+        return;
+      }
+
+      this.ui.showGameOver(this.score, this.best);
+    });
   }
 }
