@@ -1,7 +1,7 @@
 {
   "name": "Tower Stack",
   "short_name": "Tower Stack",
-  "description": "Tower Stack",
+  "description": "🧱 Tap to drop each block and build the tallest tower you can.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#000000",

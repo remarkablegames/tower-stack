@@ -7,7 +7,7 @@
 [![release](https://img.shields.io/github/v/release/remarkablegames/tower-stack)](https://github.com/remarkablegames/tower-stack/releases)
 [![build](https://github.com/remarkablegames/tower-stack/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/tower-stack/actions/workflows/build.yml)
 
-<kbd>tower-stack</kbd> is a template for making [Phaser](https://phaser.io/) games. The template is inspired by the tutorial "[Making your first Phaser 3 game](https://phaser.io/tutorials/making-your-first-phaser-3-game)".
+🧱 Tap to drop each block and build the tallest tower you can. Time your moves, keep your balance, and beat your best score!
 
 Play in your browser:
 
