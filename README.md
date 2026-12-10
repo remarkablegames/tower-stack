@@ -11,6 +11,8 @@
 
 Play in your browser:
 
+- [Wavedash](https://wavedash.com/games/tower-stack)
+- [itch.io](https://remarkablegames.itch.io/tower-stack)
 - [remarkablegames](https://remarkablegames.org/tower-stack/)
 
 Or download for desktop:
