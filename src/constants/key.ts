@@ -1,3 +1,7 @@
+export const AUDIO = {
+  MUSIC: 'music',
+} as const;
+
 export const SCENE = {
   BOOT: 'Boot',
   GAME: 'Game',

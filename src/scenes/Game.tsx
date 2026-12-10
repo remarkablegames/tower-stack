@@ -38,7 +38,16 @@ export class Game extends Phaser.Scene {
     super(KEY.SCENE.GAME);
   }
 
+  private loadMusic() {
+    this.load.audio(KEY.AUDIO.MUSIC, ['audio/music.ogg', 'audio/music.mp3']);
+    this.load.once(`filecomplete-audio-${KEY.AUDIO.MUSIC}`, () => {
+      this.sound.play(KEY.AUDIO.MUSIC, { loop: true, volume: 0.5 });
+    });
+    this.load.start();
+  }
+
   create() {
+    this.loadMusic();
     this.best = loadBestScore();
 
     this.createBackdrop();

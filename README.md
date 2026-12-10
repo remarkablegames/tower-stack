@@ -29,6 +29,11 @@ Or download for desktop:
 - Track your best score, saved between sessions.
 - Play with pointer or keyboard controls, scaled for portrait screens.
 
+## Credits
+
+- [Coral Coastline](https://pixabay.com/music/reggae-coral-coastline-367758/)
+- [Figtree](https://fonts.google.com/specimen/Figtree)
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
