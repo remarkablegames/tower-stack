@@ -84,4 +84,5 @@ export const COLORS = {
   PANEL: 0x101936,
 } as const;
 
-export const FONT = '"Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif';
+export const FONT =
+  'Figtree, "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif';

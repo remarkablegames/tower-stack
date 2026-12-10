@@ -7,6 +7,15 @@ export class Boot extends Phaser.Scene {
     super(KEY.SCENE.BOOT);
   }
 
+  preload() {
+    this.load.font({
+      key: 'Figtree',
+      url: 'fonts/Figtree-VariableFont_wght.ttf',
+      format: 'truetype',
+      descriptors: { weight: '300 900', style: 'normal' },
+    });
+  }
+
   create() {
     this.scene.start(KEY.SCENE.GAME);
   }
