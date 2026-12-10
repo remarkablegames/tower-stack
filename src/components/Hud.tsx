@@ -78,8 +78,6 @@ export function Hud({
           fontStyle: 'bold',
           color: calloutColor,
           letterSpacing: 3,
-          stroke: '#10162c',
-          strokeThickness: 4,
           shadow: {
             offsetX: 0,
             offsetY: 3,
