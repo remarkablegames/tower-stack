@@ -15,7 +15,7 @@ export class Sfx {
       case 'drop':
         this.tone(210, 0.07, {
           type: 'triangle',
-          volume: 0.14,
+          volume: 0.56,
           endFrequency: 150,
         });
         break;
@@ -23,17 +23,17 @@ export class Sfx {
       case 'land':
         this.tone(120, 0.09, {
           type: 'sine',
-          volume: 0.22,
+          volume: 0.44,
           endFrequency: 80,
         });
         break;
 
       case 'perfect':
-        this.tone(660, 0.12, { type: 'sine', volume: 0.18 });
-        this.tone(880, 0.16, { type: 'sine', volume: 0.16, delay: 0.07 });
+        this.tone(660, 0.12, { type: 'sine', volume: 0.36 });
+        this.tone(880, 0.16, { type: 'sine', volume: 0.32, delay: 0.07 });
         this.tone(1320, 0.2, {
           type: 'triangle',
-          volume: 0.1,
+          volume: 0.2,
           delay: 0.14,
         });
         break;
@@ -41,28 +41,28 @@ export class Sfx {
       case 'gameover':
         this.tone(330, 0.16, {
           type: 'triangle',
-          volume: 0.18,
+          volume: 0.36,
           endFrequency: 260,
         });
         this.tone(246, 0.2, {
           type: 'triangle',
-          volume: 0.16,
+          volume: 0.32,
           endFrequency: 190,
           delay: 0.12,
         });
         this.tone(164, 0.34, {
           type: 'sine',
-          volume: 0.2,
+          volume: 0.4,
           endFrequency: 100,
           delay: 0.25,
         });
         break;
 
       case 'start':
-        this.tone(392, 0.1, { type: 'sine', volume: 0.14 });
+        this.tone(392, 0.1, { type: 'sine', volume: 0.28 });
         this.tone(523, 0.14, {
           type: 'sine',
-          volume: 0.14,
+          volume: 0.28,
           delay: 0.08,
         });
         break;
@@ -72,7 +72,7 @@ export class Sfx {
   private tone(
     frequency: number,
     duration: number,
-    { type = 'sine', volume = 0.16, endFrequency, delay = 0 }: ToneOptions = {},
+    { type = 'sine', volume = 0.32, endFrequency, delay = 0 }: ToneOptions = {},
   ): void {
     const context = this.getContext();
     if (!context) {
