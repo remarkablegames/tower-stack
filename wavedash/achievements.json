@@ -1,0 +1,96 @@
+{
+  "achievements": [
+    {
+      "identifier": "FIRST_STACK",
+      "display_name": "First Drop",
+      "description": "Place your first block."
+    },
+    {
+      "identifier": "FIRST_PERFECT",
+      "display_name": "Perfect Drop",
+      "description": "Land a perfect drop."
+    },
+    {
+      "identifier": "PERFECT_5",
+      "display_name": "In the Zone",
+      "description": "Land 5 perfect drops in a row.",
+      "stat_requirement": {
+        "stat": "PERFECT_STREAK",
+        "threshold": 5
+      }
+    },
+    {
+      "identifier": "PERFECT_10",
+      "display_name": "Flow State",
+      "description": "Land 10 perfect drops in a row.",
+      "stat_requirement": {
+        "stat": "PERFECT_STREAK",
+        "threshold": 10
+      }
+    },
+    {
+      "identifier": "PERFECT_15",
+      "display_name": "Unstoppable",
+      "description": "Land 15 perfect drops in a row.",
+      "stat_requirement": {
+        "stat": "PERFECT_STREAK",
+        "threshold": 15
+      }
+    },
+    {
+      "identifier": "SCORE_10",
+      "display_name": "First Heights",
+      "description": "Reach a score of 10.",
+      "stat_requirement": {
+        "stat": "HIGH_SCORE",
+        "threshold": 10
+      }
+    },
+    {
+      "identifier": "SCORE_25",
+      "display_name": "High Rise",
+      "description": "Reach a score of 25.",
+      "stat_requirement": {
+        "stat": "HIGH_SCORE",
+        "threshold": 25
+      }
+    },
+    {
+      "identifier": "SCORE_50",
+      "display_name": "Skyline",
+      "description": "Reach a score of 50.",
+      "stat_requirement": {
+        "stat": "HIGH_SCORE",
+        "threshold": 50
+      }
+    },
+    {
+      "identifier": "SCORE_75",
+      "display_name": "Beyond the Clouds",
+      "description": "Reach a score of 75.",
+      "stat_requirement": {
+        "stat": "HIGH_SCORE",
+        "threshold": 75
+      }
+    },
+    {
+      "identifier": "SCORE_100",
+      "display_name": "To the Moon",
+      "description": "Reach a score of 100.",
+      "stat_requirement": {
+        "stat": "HIGH_SCORE",
+        "threshold": 100
+      }
+    }
+  ],
+  "stats": [
+    {
+      "identifier": "HIGH_SCORE",
+      "display_name": "High Score"
+    },
+    {
+      "identifier": "PERFECT_STREAK",
+      "display_name": "Perfect Streak"
+    }
+  ]
+}

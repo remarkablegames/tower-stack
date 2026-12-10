@@ -8,8 +8,11 @@ import {
   darkenColor,
   interpolateColor,
   loadBestScore,
+  recordWavedashProgress,
   saveBestScore,
   Sfx,
+  submitWavedashScore,
+  syncWavedashBest,
 } from '../utils';
 
 type GameState = 'ready' | 'playing' | 'over';
@@ -66,6 +69,15 @@ export class Game extends Phaser.Scene {
     );
 
     this.ui.showReady(this.best);
+
+    void syncWavedashBest().then((best) => {
+      if (best === null || best <= this.best) {
+        return;
+      }
+
+      this.best = best;
+      this.ui.setBest(best);
+    });
   }
 
   update(_time: number, delta: number) {
@@ -323,6 +335,12 @@ export class Game extends Phaser.Scene {
       }
     }
 
+    recordWavedashProgress({
+      score: this.score,
+      perfectStreak: this.perfectStreak,
+      perfect: placement.kind === 'perfect',
+    });
+
     if (this.score > this.best) {
       this.best = this.score;
       saveBestScore(this.best);
@@ -463,6 +481,15 @@ export class Game extends Phaser.Scene {
   private gameOver(block: Block) {
     this.state = 'over';
     this.movingBlock = null;
+
+    void submitWavedashScore(Math.max(this.score, this.best));
+
+    recordWavedashProgress({
+      score: this.score,
+      perfectStreak: this.perfectStreak,
+      perfect: false,
+    });
+
     this.calloutTimer?.remove(false);
     this.calloutTimer = null;
 
