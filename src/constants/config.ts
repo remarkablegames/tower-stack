@@ -42,6 +42,7 @@ export const COLORS = {
   TEXT: '#f7f5ff',
   MUTED: '#aab6dc',
   GOLD: '#ffd166',
+  MISS: '#ff8a8a',
   PANEL: 0x101936,
 } as const;
 

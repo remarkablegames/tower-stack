@@ -32,7 +32,7 @@ export class Game extends Phaser.Scene {
   private perfectStreak = 0;
   private dropping = false;
   private inputLockedUntil = 0;
-  private perfectTimer: Phaser.Time.TimerEvent | null = null;
+  private calloutTimer: Phaser.Time.TimerEvent | null = null;
 
   constructor() {
     super(KEY.SCENE.GAME);
@@ -102,7 +102,7 @@ export class Game extends Phaser.Scene {
   }
 
   private updateSky(floor: number) {
-    const progress = Math.min(1, floor / 34);
+    const progress = Math.min(1, floor / 24);
     const top = interpolateColor(
       COLORS.SKY.TOP_START,
       COLORS.SKY.TOP_END,
@@ -138,7 +138,7 @@ export class Game extends Phaser.Scene {
     this.cameras.main.scrollY = 0;
 
     this.time.removeAllEvents();
-    this.perfectTimer = null;
+    this.calloutTimer = null;
     this.movingBlock = null;
     this.dropping = false;
     this.perfectStreak = 0;
@@ -295,17 +295,15 @@ export class Game extends Phaser.Scene {
       this.sfx.play('perfect');
       this.spawnSeamFlash(placement, block.blockWidth);
       this.spawnBurst(placement.seamX, placement.seamY, block.color);
-      this.ui.showPerfect(this.perfectStreak);
-
-      this.perfectTimer?.remove(false);
-      this.perfectTimer = this.time.delayedCall(700, () => {
-        this.ui.hidePerfect();
-        this.perfectTimer = null;
+      this.showCallout(() => {
+        this.ui.showPerfect(this.perfectStreak);
       });
     } else {
       this.perfectStreak = 0;
-      this.ui.hidePerfect();
       this.sfx.play('land');
+      this.showCallout(() => {
+        this.ui.showGood();
+      });
 
       const trimmedWidth = placement.trims.reduce(
         (total, trim) => total + trim.width,
@@ -330,6 +328,15 @@ export class Game extends Phaser.Scene {
       if (this.state === 'playing') {
         this.spawnMovingBlock();
       }
+    });
+  }
+
+  private showCallout(show: () => void) {
+    this.calloutTimer?.remove(false);
+    show();
+    this.calloutTimer = this.time.delayedCall(700, () => {
+      this.ui.hideCallout();
+      this.calloutTimer = null;
     });
   }
 
@@ -447,10 +454,10 @@ export class Game extends Phaser.Scene {
   private gameOver(block: Block) {
     this.state = 'over';
     this.movingBlock = null;
-    this.perfectTimer?.remove(false);
-    this.perfectTimer = null;
+    this.calloutTimer?.remove(false);
+    this.calloutTimer = null;
 
-    this.ui.hidePerfect();
+    this.ui.showMiss();
     this.sfx.play('gameover');
 
     this.cameras.main.shake(180, 0.006);

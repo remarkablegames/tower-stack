@@ -6,16 +6,18 @@ interface HudProps {
   visible: boolean;
   score: number;
   best: number;
-  perfect: string;
-  perfectVisible: boolean;
+  callout: string;
+  calloutVisible: boolean;
+  calloutColor: string;
 }
 
 export function Hud({
   visible,
   score,
   best,
-  perfect,
-  perfectVisible,
+  callout,
+  calloutVisible,
+  calloutColor,
 }: HudProps) {
   return (
     <Container visible={visible}>
@@ -66,15 +68,15 @@ export function Hud({
       <Text
         x={GAME.WIDTH / 2}
         y={142}
-        text={perfect}
-        visible={perfectVisible}
+        text={callout}
+        visible={calloutVisible}
         originX={0.5}
         originY={0.5}
         style={{
           fontFamily: FONT,
           fontSize: 25,
           fontStyle: 'bold',
-          color: COLORS.GOLD,
+          color: calloutColor,
           letterSpacing: 3,
           stroke: '#10162c',
           strokeThickness: 4,
