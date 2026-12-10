@@ -17,8 +17,8 @@ interface OverlayProps {
   best: number;
 }
 
-const PANEL_WIDTH = 432;
-const PANEL_HEIGHT = 476;
+const PANEL_WIDTH = 420;
+const PANEL_HEIGHT = 440;
 
 export function Overlay({ visible, ready, score, best }: OverlayProps) {
   const scene = useScene();
@@ -78,8 +78,8 @@ export function Overlay({ visible, ready, score, best }: OverlayProps) {
 
       <Text
         x={GAME.WIDTH / 2}
-        y={214}
-        text={ready ? 'TOWER\nSTACK' : 'GAME OVER'}
+        y={224}
+        text={ready ? 'TOWER\nSTACK' : 'GAME\nOVER'}
         originX={0.5}
         originY={0.5}
         style={{
@@ -103,7 +103,7 @@ export function Overlay({ visible, ready, score, best }: OverlayProps) {
       <Rectangle
         ref={(rule) => rule.setSize(112, 3).setRounded(1.5)}
         x={GAME.WIDTH / 2}
-        y={310}
+        y={316}
         width={112}
         height={3}
         fillColor={0xffd166}
@@ -114,7 +114,7 @@ export function Overlay({ visible, ready, score, best }: OverlayProps) {
 
       <Text
         x={GAME.WIDTH / 2}
-        y={356}
+        y={366}
         text={
           ready
             ? 'Drop each block as close\nto the one below as you can.'
@@ -133,7 +133,7 @@ export function Overlay({ visible, ready, score, best }: OverlayProps) {
 
       <Text
         x={GAME.WIDTH / 2}
-        y={418}
+        y={428}
         text={ready ? `BEST ${String(best)}` : `SCORE ${String(score)}`}
         originX={0.5}
         originY={0.5}
@@ -171,13 +171,13 @@ export function Overlay({ visible, ready, score, best }: OverlayProps) {
       <Text
         ref={promptRef}
         x={GAME.WIDTH / 2}
-        y={518}
+        y={500}
         text={ready ? 'TAP TO PLAY' : 'TAP TO RETRY'}
         originX={0.5}
         originY={0.5}
         style={{
           fontFamily: FONT,
-          fontSize: 25,
+          fontSize: 26,
           fontStyle: 'bold',
           color: COLORS.TEXT,
           letterSpacing: 3,
@@ -193,7 +193,7 @@ export function Overlay({ visible, ready, score, best }: OverlayProps) {
 
       <Text
         x={GAME.WIDTH / 2}
-        y={566}
+        y={530}
         text={
           ready
             ? 'Tap, click, or press Space'
@@ -203,7 +203,7 @@ export function Overlay({ visible, ready, score, best }: OverlayProps) {
         originY={0.5}
         style={{
           fontFamily: FONT,
-          fontSize: 14,
+          fontSize: 16,
           color: COLORS.MUTED,
           letterSpacing: 1,
         }}
