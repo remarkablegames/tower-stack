@@ -18,7 +18,7 @@ export const BLOCK = {
 export const SPEED = {
   BASE: 200,
   INCREASE: 8,
-  MAX: 520,
+  MAX: 800, // 200 + 8 * 75
 } as const;
 
 export const CAMERA = {
