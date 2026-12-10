@@ -102,31 +102,31 @@ export class Game extends Phaser.Scene {
   }
 
   private updateSky(floor: number) {
-    const progress = Math.min(1, floor / 24);
-    const top = interpolateColor(
-      COLORS.SKY.TOP_START,
-      COLORS.SKY.TOP_END,
-      progress,
-    );
-    const bottom = interpolateColor(
-      COLORS.SKY.BOTTOM_START,
-      COLORS.SKY.BOTTOM_END,
-      progress,
-    );
+    const { HORIZON_GLOW, PHASE_FLOORS, PHASES } = COLORS.SKY;
+    const position = Math.max(0, floor) / PHASE_FLOORS;
+    const step = Math.floor(position);
+    const index = step % PHASES.length;
+    const t = position - step;
+    const from = PHASES[index] ?? PHASES[0];
+    const to = PHASES[(index + 1) % PHASES.length] ?? PHASES[0];
+
+    const top = interpolateColor(from.TOP, to.TOP, t);
+    const bottom = interpolateColor(from.BOTTOM, to.BOTTOM, t);
+    const orb = interpolateColor(from.ORB, to.ORB, t);
 
     this.sky.clear();
     this.sky.fillGradientStyle(top, top, bottom, bottom, 1, 1, 1, 1);
     this.sky.fillRect(0, 0, GAME.WIDTH, GAME.HEIGHT);
 
-    this.sky.fillStyle(0xffc7a8, 0.15 * (1 - progress));
+    this.sky.fillStyle(HORIZON_GLOW, Phaser.Math.Linear(from.GLOW, to.GLOW, t));
     this.sky.fillCircle(GAME.WIDTH / 2, GAME.HEIGHT - 60, 260);
 
-    this.sky.fillStyle(COLORS.MOON, 0.9);
-    this.sky.fillCircle(GAME.WIDTH - 92, 118, 31);
-    this.sky.fillStyle(COLORS.MOON, 0.1);
+    this.sky.fillStyle(orb, Phaser.Math.Linear(from.HALO, to.HALO, t));
     this.sky.fillCircle(GAME.WIDTH - 92, 118, 65);
+    this.sky.fillStyle(orb, 0.95);
+    this.sky.fillCircle(GAME.WIDTH - 92, 118, 31);
 
-    this.stars.setAlpha(0.12 + progress * 0.88);
+    this.stars.setAlpha(Phaser.Math.Linear(from.STARS, to.STARS, t));
   }
 
   private resetBoard() {

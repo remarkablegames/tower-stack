@@ -32,12 +32,50 @@ export const COLORS = {
   ],
   BASE: 0x45507a,
   SKY: {
-    TOP_START: 0x14214d,
-    TOP_END: 0x03040c,
-    BOTTOM_START: 0xf7846f,
-    BOTTOM_END: 0x16204a,
+    PHASE_FLOORS: 12,
+    HORIZON_GLOW: 0xffc7a8,
+    PHASES: [
+      // Day, blue sky and gold sun
+      {
+        TOP: 0x3d7edb,
+        BOTTOM: 0xbfe3ff,
+        STARS: 0,
+        GLOW: 0,
+        ORB: 0xffd166,
+        HALO: 0,
+      },
+
+      // dusk
+      {
+        TOP: 0x14214d,
+        BOTTOM: 0xf7846f,
+        STARS: 0.12,
+        GLOW: 0.15,
+        ORB: 0xfff2cc,
+        HALO: 0.1,
+      },
+
+      // full night, stars out
+      {
+        TOP: 0x03040c,
+        BOTTOM: 0x16204a,
+        STARS: 1,
+        GLOW: 0,
+        ORB: 0xfff2cc,
+        HALO: 0.1,
+      },
+
+      // dawn
+      {
+        TOP: 0x2a3268,
+        BOTTOM: 0xffa07a,
+        STARS: 0.25,
+        GLOW: 0.12,
+        ORB: 0xffedc4,
+        HALO: 0.12,
+      },
+    ],
   },
-  MOON: 0xfff2cc,
   GROUND: 0x111731,
   TEXT: '#f7f5ff',
   MUTED: '#aab6dc',
