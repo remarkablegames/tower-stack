@@ -4,20 +4,21 @@ export const GAME = {
 } as const;
 
 export const BLOCK = {
-  WIDTH: 240,
+  START_WIDTH: 180,
+  MAX_WIDTH: 240,
   HEIGHT: 38,
   RADIUS: 9,
   START_TOP: 658,
   MIN_WIDTH: 6,
-  PERFECT_TOLERANCE: 6,
-  PERFECT_REGROW: 5,
+  PERFECT_TOLERANCE: 4,
+  PERFECT_REGROW: 4,
   HOVER_GAP: 78,
 } as const;
 
 export const SPEED = {
-  BASE: 150,
-  INCREASE: 6,
-  MAX: 410,
+  BASE: 200,
+  INCREASE: 8,
+  MAX: 520,
 } as const;
 
 export const CAMERA = {

@@ -69,8 +69,8 @@ export class Game extends Phaser.Scene {
     block.x += this.moveDirection * this.moveSpeed * elapsed;
 
     const half = block.blockWidth / 2;
-    const minX = half + 6;
-    const maxX = GAME.WIDTH - half - 6;
+    const minX = half;
+    const maxX = GAME.WIDTH - half;
 
     if (block.x <= minX) {
       block.x = minX;
@@ -228,7 +228,7 @@ export class Game extends Phaser.Scene {
 
     const block = new Block(
       this,
-      fromLeft ? half + 6 : GAME.WIDTH - half - 6,
+      fromLeft ? half : GAME.WIDTH - half,
       this.tower.topSurfaceY - BLOCK.HEIGHT / 2 - BLOCK.HOVER_GAP,
       width,
       color,

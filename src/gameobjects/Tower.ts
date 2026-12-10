@@ -27,7 +27,7 @@ export class Tower {
       scene,
       GAME.WIDTH / 2,
       BLOCK.START_TOP + BLOCK.HEIGHT / 2,
-      BLOCK.WIDTH,
+      BLOCK.START_WIDTH,
       COLORS.BASE,
     );
 
@@ -78,7 +78,10 @@ export class Tower {
     const trims: TrimPiece[] = [];
 
     if (perfect) {
-      width = Math.min(BLOCK.WIDTH, this.top.blockWidth + BLOCK.PERFECT_REGROW);
+      width = Math.min(
+        BLOCK.MAX_WIDTH,
+        this.top.blockWidth + BLOCK.PERFECT_REGROW,
+      );
       centerX = topCenter;
     } else {
       if (block.left < overlapLeft) {
