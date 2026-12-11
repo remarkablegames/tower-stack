@@ -21,15 +21,17 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/tower-stack/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/tower-stack/releases/latest/download/linux.zip)
 
+Read the [blog post](https://remarkablegames.org/posts/tower-stack/).
+
 ## Features
 
-- Drop blocks with a tap, click, Space, or Enter.
-- Land perfect drops to keep your tower wide and build a **PERFECT ×N** streak.
-- Watch the pace pick up as your tower grows, with the camera following you upward.
-- Stack against a changing dusk-to-night sky, complete with stars and a moon.
-- Enjoy squash animations, sparkles, screen effects, and sound effects.
-- Track your best score, saved between sessions.
-- Play with pointer or keyboard controls, scaled for portrait screens.
+- Drop blocks with a tap, click, <kbd>Space</kbd>, or <kbd>Enter</kbd>
+- Land perfect drops to keep your tower wide and build a **PERFECT ×N** streak
+- Watch the pace pick up as your tower grows, with the camera following you upward
+- Stack against a changing dusk-to-night sky, complete with stars and a moon
+- Enjoy squash animations, sparkles, screen effects, and sound effects
+- Track your best score, saved between sessions
+- Play with pointer or keyboard controls, scaled for portrait screens
 
 ## Credits
 
